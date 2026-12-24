@@ -41,12 +41,10 @@ export async function fetchWithCache(key, fetcher, ttlMs) {
   const cached = getCachedValue(key)
 
   if (cached !== null) {
-    console.log(`Returning cached data for key: ${key}`)
     return cached
   }
 
   const data = await fetcher()
-  console.log(`Caching key: ${key}`)
   setCachedValue(key, data, ttlMs)
   return data
 }

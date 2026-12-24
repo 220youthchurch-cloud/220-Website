@@ -1,9 +1,12 @@
 import React, { useRef, useState } from 'react'
 
+import { useSearchParams } from 'react-router-dom'
+
 import { sendEmail } from '../../services/emailService'
 
 const ContactForm = () => {
   const form = useRef(null)
+  const [searchParams] = useSearchParams()
   const [loading, setLoading] = useState(false)
   const [messageState, setMessageState] = useState({ type: 'idle', text: '' })
 
@@ -64,6 +67,7 @@ const ContactForm = () => {
 
         <form ref={form} className='mt-6 space-y-6' onSubmit={handleSubmit}>
           <fieldset className='space-y-6' disabled={loading}>
+            <input type='text' name='website' tabIndex={-1} autoComplete='off' aria-hidden='true' className='hidden' />
             <div>
               <label htmlFor='name' className='mb-2 block text-sm font-semibold text-slate-700'>
                 Name *
@@ -71,6 +75,8 @@ const ContactForm = () => {
               <input
                 id='name'
                 name='name'
+                maxLength={100}
+                autoComplete='name'
                 type='text'
                 required
                 placeholder='Your full name'
@@ -85,6 +91,8 @@ const ContactForm = () => {
               <input
                 id='email'
                 name='email'
+                maxLength={254}
+                autoComplete='email'
                 type='email'
                 required
                 placeholder='your.email@example.com'
@@ -99,6 +107,8 @@ const ContactForm = () => {
               <input
                 id='phone'
                 name='phone'
+                maxLength={30}
+                autoComplete='tel'
                 type='tel'
                 placeholder='(123) 456-7890'
                 className='w-full rounded-xl border border-[#c5d8e8] bg-white px-4 py-3 section-heading-text shadow-sm transition-colors placeholder:text-slate-400 focus:border-[#2c6598] focus:outline-none focus:ring-2 focus:ring-[#2c6598]/20 disabled:cursor-not-allowed disabled:opacity-70'
@@ -112,6 +122,9 @@ const ContactForm = () => {
               <input
                 id='subject'
                 name='subject'
+                maxLength={150}
+                key={searchParams.get('subject')}
+                defaultValue={searchParams.get('subject') || ''}
                 type='text'
                 required
                 placeholder='How can we help you?'
@@ -126,6 +139,7 @@ const ContactForm = () => {
               <textarea
                 id='message'
                 name='message'
+                maxLength={5000}
                 rows='6'
                 required
                 placeholder='Tell us more about your inquiry...'
@@ -150,7 +164,9 @@ const ContactForm = () => {
               )}
             </button>
 
-            <p className='text-center text-sm text-slate-600'>* Required fields</p>
+            <p className='text-center text-sm text-slate-600'>
+              * Required fields. We use your details only to reply to you.
+            </p>
           </fieldset>
         </form>
       </div>

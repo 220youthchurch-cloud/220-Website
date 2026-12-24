@@ -1,7 +1,7 @@
 import React from 'react'
 import { motion } from 'motion/react'
 
-const FadeIn = ({ children, className }) => {
+const SlideDown = ({ children, className }) => {
   return (
     <motion.section
       initial={{ y: "-100%" }}
@@ -15,4 +15,4 @@ const FadeIn = ({ children, className }) => {
   )
 }
 
-export default FadeIn
+export default SlideDown

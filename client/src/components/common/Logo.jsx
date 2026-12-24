@@ -29,7 +29,7 @@ const Logo = ({ isLarge = false, isOnDarkBackground = false }) => {
         className={`${imageClassName} ${isOnDarkBackground ? 'drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)]' : ''}`}
         />
         <div className='flex-col header-font'>
-          <h1 className={`${titleClassName} ${titleColorClass}`}>220</h1>
+          <p className={`${titleClassName} ${titleColorClass}`}>220</p>
           <p className={`${subtitleClassName} ${subtitleColorClass}`}>FOR LIFE</p>
         </div>
       </Link>

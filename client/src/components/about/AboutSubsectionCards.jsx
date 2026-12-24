@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { FaBullseye, FaChurch, FaCross } from 'react-icons/fa'
 import FadeIn from '../common/FadeIn'
 
 const AboutSubsectionCards = () => {
@@ -8,9 +9,9 @@ const AboutSubsectionCards = () => {
       id: 1,
       title: 'What Is 220?',
       subtitle: 'Our Name & Identity',
-      description: 'Learn about the origins and meaning behind our name and how it reflects our identity as a faith community.',
+      description: 'Learn about the origins and meaning behind our name and how it shapes who we are.',
       link: '/about/what-is-220',
-      icon: '⛪️',
+      icon: FaChurch,
       image: '/misc/img5.jpg',
       color: 'from-[#2c6598] to-[#1f5079]',
     },
@@ -18,9 +19,9 @@ const AboutSubsectionCards = () => {
       id: 2,
       title: 'Mission & Vision',
       subtitle: 'Where We Are Heading',
-      description: 'Discover our mission to help people experience transformation through Christ, and our vision for a world changed by authentic faith.',
+      description: 'Why 220 exists: to tell this generation that their identity is in Christ.',
       link: '/about/mission-vision',
-      icon: '🎯',
+      icon: FaBullseye,
       image: '/misc/img8.jpg',
       color: 'from-[#1f5079] to-[#2c6598]',
     },
@@ -28,9 +29,9 @@ const AboutSubsectionCards = () => {
       id: 3,
       title: 'What We Believe',
       subtitle: 'Our Core Convictions',
-      description: 'Explore the biblical truths that guide everything we do—from our worship practices to our commitment to community service.',
+      description: 'The essential truths of the Christian faith that we believe, teach, and confess.',
       link: '/about/beliefs',
-      icon: '✝️',
+      icon: FaCross,
       image: '/misc/img12.jpg',
       color: 'from-[#2c6598] to-[#1f5079]',
     },
@@ -54,7 +55,7 @@ const AboutSubsectionCards = () => {
                 <div className='relative h-48 overflow-hidden bg-gray-200'>
                   <img
                     src={section.image}
-                    alt={section.title}
+                    alt=''
                     className='w-full h-full object-cover group-hover:scale-110 transition-transform duration-300'
                     loading='lazy'
                   />
@@ -63,7 +64,7 @@ const AboutSubsectionCards = () => {
 
                 {/* Content Section */}
                 <div className='flex flex-col grow p-6'>
-                  <div className='text-4xl mb-3'>{section.icon}</div>
+                  <section.icon className='primary-text mb-3 text-3xl' aria-hidden='true' />
                   <h3 className='header-font text-xl section-heading-text mb-2'>{section.title}</h3>
                   <p className='header-font text-sm primary-text mb-3 uppercase tracking-wide'>
                     {section.subtitle}
@@ -73,7 +74,7 @@ const AboutSubsectionCards = () => {
                   </p>
 
                   {/* CTA */}
-                  <div className='inline-flex items-center primary-text .header-font group-hover:text-[#1f5079] transition-colors duration-200'>
+                  <div className='inline-flex items-center primary-text header-font group-hover:text-[#1f5079] transition-colors duration-200'>
                     <span>Learn More</span>
                     <span className='ml-2 group-hover:translate-x-1 transition-transform duration-200'>→</span>
                   </div>

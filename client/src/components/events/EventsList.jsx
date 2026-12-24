@@ -1,21 +1,7 @@
 import React from 'react'
 import { FaClock } from 'react-icons/fa'
 import { FaLocationDot } from 'react-icons/fa6'
-
-const formatTime = (event) => {
-  const hasStart = Boolean(event.startTime)
-  const hasEnd = Boolean(event.endTime)
-
-  if (hasStart && hasEnd) {
-    return `${event.startTime} - ${event.endTime}`
-  }
-
-  if (hasStart) {
-    return event.startTime
-  }
-
-  return event.date || 'Time TBD'
-}
+import { formatWhen } from '../../data/format'
 
 const EventsList = ({ events = [], emptyMessage = 'There are no events scheduled.', onEventClick }) => {
   if (!events.length) {
@@ -36,8 +22,12 @@ const EventsList = ({ events = [], emptyMessage = 'There are no events scheduled
           <button
             type='button'
             onClick={() => onEventClick?.(event)}
-            className={`${onEventClick ? 'cursor-pointer hover:bg-[#f7fbff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c6598]/40' : ''} w-full rounded-2xl p-6 text-left transition-colors duration-200`}
+            className={`${onEventClick ? 'cursor-pointer hover:bg-[#f7fbff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c6598]/40' : ''} w-full rounded-2xl p-6 text-left transition-colors duration-200 flex flex-col gap-5 sm:flex-row sm:items-start`}
           >
+            {!event.isVideo && event.mediaPath && (
+              <img src={event.mediaPath} alt='' loading='lazy' className='hidden h-40 w-32 shrink-0 rounded-xl object-cover sm:block' />
+            )}
+            <div className='min-w-0 flex-1'>
             <div className='flex flex-wrap items-center gap-3'>
               <span className='header-font rounded-full bg-[#e8eff6] px-3 py-1 text-sm uppercase tracking-wide primary-text'>
                 {event.category}
@@ -47,7 +37,7 @@ const EventsList = ({ events = [], emptyMessage = 'There are no events scheduled
 
             <p className='body-font mt-4 flex items-center gap-2 text-slate-700'>
               <FaClock className='primary-text' aria-hidden='true' />
-              <span>{formatTime(event)}</span>
+              <span>{formatWhen(event)}</span>
             </p>
 
             <p className='body-font mt-2 flex items-center gap-2 text-slate-700'>
@@ -56,6 +46,7 @@ const EventsList = ({ events = [], emptyMessage = 'There are no events scheduled
             </p>
 
             <p className='section-body mt-4 max-w-none'>{event.description}</p>
+            </div>
           </button>
         </article>
       ))}

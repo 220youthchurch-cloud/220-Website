@@ -1,16 +1,22 @@
-# React + Vite
+# Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React, Vite and Tailwind CSS. Run all commands from this folder.
 
-Currently, two official plugins are available:
+| Command | What it does |
+|---|---|
+| `npm install` | Install dependencies |
+| `npm run dev` | Local development server |
+| `npm test` | Unit tests |
+| `npm run lint` | Lint |
+| `npm run build` | Production build |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Editing content
 
-## React Compiler
+| To change | Edit |
+|---|---|
+| Service times, address, email | `src/data/church.js` (also the address block in `index.html`) |
+| Events | `src/data/events.js`. Dated events need `start` and `end` as `YYYY-MM-DD` |
+| Volunteer roles and their photos | `src/data/roles.js`. List every photo in `gallery`, and landscape ones in `wide` as well (`npm test` checks this) |
+| Page titles and descriptions | `src/data/pageMeta.js` |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Please resize photos to 1600px on the long side or smaller before adding them.

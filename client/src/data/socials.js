@@ -1,10 +1,10 @@
 export const socials = [
   {
-    platform: "Youtube",
+    platform: "YouTube",
     link: "https://www.youtube.com/@220ForLife",
   },
   {
-    platform: "Tiktok",
+    platform: "TikTok",
     link: "https://www.tiktok.com/@220forlife_",
   },
   {

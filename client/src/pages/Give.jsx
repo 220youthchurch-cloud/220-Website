@@ -9,7 +9,7 @@ const Give = () => {
     <>
       <PageHeader
         title='Give'
-        description='Thank you for your generosity in supporting the ministry of 220 Gospel Light.'
+        description='Thank you for your generosity in supporting 220, the youth and young adults ministry of Gospel Light Eritrean Baptist Church.'
       />
       <JoyOfGiving />
       <WhyWeGive />

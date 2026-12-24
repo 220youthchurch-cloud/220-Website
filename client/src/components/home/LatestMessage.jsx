@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react'
 import FadeIn from "../common/FadeIn"
 import { loadYoutubeVideos } from '../../services/youtubeService';
 import YouTubeVideo from '../common/YoutubeVideo';
+import { CHANNEL_URL } from '../../data/church';
 
 const LatestMessage = () => {
   const [video, setVideo] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const channelUrl = 'https://www.youtube.com/@220ForLife';
 
   useEffect(() => {
     async function fetchLatestVideo() {
@@ -46,7 +46,7 @@ const LatestMessage = () => {
         <div className='content-container'>
           <div className='mx-auto flex w-full max-w-4xl flex-col items-center'>
             <h2 className='section-heading primary-text'>Latest Message</h2>
-            <a href={channelUrl} target='_blank' rel='noreferrer' className='btn-primary mt-5'>
+            <a href={CHANNEL_URL} target='_blank' rel='noreferrer' className='btn-primary mt-5'>
               View Channel
             </a>
           </div>
@@ -63,7 +63,7 @@ const LatestMessage = () => {
 
           <YouTubeVideo video={video} />
 
-          <a href={channelUrl} target='_blank' rel='noreferrer' className='btn-primary mt-5'>
+          <a href={CHANNEL_URL} target='_blank' rel='noreferrer' className='btn-primary mt-5'>
             See More
           </a>
         </div>

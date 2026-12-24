@@ -4,6 +4,7 @@ import FadeIn from '../components/common/FadeIn'
 import PageHeader from '../components/common/PageHeader'
 import ContactInfo from '../components/contact/ContactInfo'
 import ContactForm from '../components/contact/ContactForm'
+import MapSection from '../components/common/MapSection'
 
 const Contact = () => {
   return (
@@ -21,6 +22,8 @@ const Contact = () => {
           </div>
         </div>
       </FadeIn>
+
+      <MapSection />
     </>
   )
 }

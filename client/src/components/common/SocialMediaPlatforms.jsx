@@ -5,8 +5,8 @@ import { socials } from '../../data/socials';
 import { FaYoutube, FaTiktok, FaInstagram } from "react-icons/fa";
 
 const iconByPlatform = {
-  Youtube: FaYoutube,
-  Tiktok: FaTiktok,
+  YouTube: FaYoutube,
+  TikTok: FaTiktok,
   Instagram: FaInstagram
 }
 

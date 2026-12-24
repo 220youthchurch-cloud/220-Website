@@ -2,13 +2,22 @@ import React from 'react'
 import { MapContainer, TileLayer, Marker, Popup} from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Icon } from 'leaflet'
+import markerIcon from 'leaflet/dist/images/marker-icon.png'
+import markerIconRetina from 'leaflet/dist/images/marker-icon-2x.png'
+import markerShadow from 'leaflet/dist/images/marker-shadow.png'
+import { CHURCH_ADDRESS, CHURCH_NAME, DIRECTIONS_URL } from '../../data/church'
 
 const mapIcon = new Icon({
- iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
- iconSize: [25,41]
+  iconUrl: markerIcon,
+  iconRetinaUrl: markerIconRetina,
+  shadowUrl: markerShadow,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
 })
 
-const Map = () => {
+const ChurchMap = () => {
   const position = [32.8465488, -96.6850057];
 
   return (
@@ -28,17 +37,16 @@ const Map = () => {
           <Popup>
             <div className="text-center">
               <h3 className="font-semibold primary-text mb-1">
-                Gospel Light Eritrean Baptist Church
+                {CHURCH_NAME}
               </h3>
               <p className="text-sm primary-text mb-2">
-                11110 Garland Rd<br />
-                Dallas, TX 75218
+                {CHURCH_ADDRESS}
               </p>
               <a
-                href="https://maps.app.goo.gl/17oLXgmbpW4BTJgB9"
+                href={DIRECTIONS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary-600 hover:text-primary-700 text-sm font-medium"
+                className="primary-text text-sm font-medium"
               >
                 Get Directions →
               </a>
@@ -50,4 +58,4 @@ const Map = () => {
   )
 }
 
-export default Map
+export default ChurchMap

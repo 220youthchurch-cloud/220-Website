@@ -14,16 +14,33 @@ const Navbar = () => {
   const lastScrollYRef = useRef(0)
   const { pathname } = useLocation()
 
-  useEffect(() => {
+  const closeMenu = () => {
     setIsMenuOpen(false)
     setOpenMobileSubmenu(null)
-  }, [pathname])
+  }
+
+  // Close the menu when the route changes, including via browser Back.
+  const [menuPathname, setMenuPathname] = useState(pathname)
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname)
+    closeMenu()
+  }
 
   useEffect(() => {
-    document.body.style.overflow = isMenuOpen ? 'hidden' : 'auto'
+    if (!isMenuOpen) return
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setIsMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [isMenuOpen])
+
+  useEffect(() => {
+    if (!isMenuOpen) return
+    document.body.style.overflow = 'hidden'
 
     return () => {
-      document.body.style.overflow = 'auto'
+      document.body.style.overflow = ''
     }
   }, [isMenuOpen])
 
@@ -72,7 +89,7 @@ const Navbar = () => {
   }, [])
 
   const isHomeRoute = pathname === '/'
-  const isTransparentTopMode = isHomeRoute && isAtTop
+  const isTransparentTopMode = isHomeRoute && isAtTop && !isMenuOpen
   const showNavbar = isAtTop || isNavbarVisible || isMenuOpen
 
   const desktopLinkClass = ({ isActive }) => {
@@ -122,7 +139,8 @@ const Navbar = () => {
   
   return (
     <>
-      {!isTransparentTopMode && <div aria-hidden='true' className='h-28 md:h-32' />} {/* Spacer to prevent content jump when navbar becomes fixed */}
+      {/* Spacer under the fixed header. Home has none: its header overlays the hero. */}
+      {!isHomeRoute && <div aria-hidden='true' className='h-28 md:h-32' />}
       <div className={navbarShellClass}>
         <div className='relative z-50'>
           <div className='container-custom'>
@@ -174,7 +192,7 @@ const Navbar = () => {
                 }
 
                 return (
-                  <div key={link.to} className='group relative'>
+                  <div key={link.to} className='group relative flex items-center'>
                     {/* Main link */}
                     <NavLink
                       to={link.to}
@@ -183,8 +201,19 @@ const Navbar = () => {
                       {link.label}
                     </NavLink>
 
+                    {/* Touch screens have no hover, so they get a button */}
+                    <button
+                      type='button'
+                      aria-label={`Toggle ${link.label} subsections`}
+                      aria-expanded={openMobileSubmenu === link.to}
+                      onClick={() => setOpenMobileSubmenu((prev) => (prev === link.to ? null : link.to))}
+                      className={`${isTransparentTopMode ? 'text-white' : 'primary-text'} hidden h-11 w-8 items-center justify-center [@media(hover:none)]:inline-flex`}
+                    >
+                      <FaAngleDown />
+                    </button>
+
                     {/* Submenu */}
-                    <div className='absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-out'>
+                    <div className={`absolute left-1/2 top-full -translate-x-1/2 pt-3 transition-all duration-200 ease-out group-hover:opacity-100 group-hover:visible group-has-[:focus-visible]:opacity-100 group-has-[:focus-visible]:visible ${openMobileSubmenu === link.to ? 'opacity-100 visible' : 'opacity-0 invisible'}`}>
                       <div
                         className={`${isTransparentTopMode
                           ? 'border border-white/25 bg-black/75 backdrop-blur-md'
@@ -196,6 +225,7 @@ const Navbar = () => {
                             key={subsection.to}
                             to={subsection.to}
                             className={desktopSubLinkClass}
+                            onClick={closeMenu}
                           >
                             {subsection.label}
                           </NavLink>
@@ -212,14 +242,15 @@ const Navbar = () => {
 
       {/* Mobile menu overlay */}
       {isMenuOpen && (
-        <div className='fixed inset-0 z-40 bg-white md:hidden'>
-          <nav className='flex h-full w-full flex-col items-stretch justify-center gap-4 px-6'>
+        <div className='fixed inset-0 z-40 overflow-y-auto bg-white pt-28 md:hidden'>
+          <nav className='flex min-h-full w-full flex-col items-stretch justify-center gap-4 px-6 pb-8'>
             {navLinks.map((link) => (
               <div key={link.to} className='w-full'>
                 <div className='flex w-full items-center gap-2'>
                   <NavLink
                     to={link.to}
                     className={mobileLinkClass}
+                    onClick={closeMenu}
                   >
                     {link.label}
                   </NavLink>
@@ -246,6 +277,7 @@ const Navbar = () => {
                 {/* Submenu for mobile - collapsible */}
                 {link.subsections && (
                   <div
+                    inert={openMobileSubmenu !== link.to}
                     className={`grid overflow-hidden transition-all duration-300 ${
                       openMobileSubmenu === link.to
                         ? 'grid-rows-[1fr] opacity-100 mt-2'
@@ -258,6 +290,7 @@ const Navbar = () => {
                           <NavLink
                             key={subsection.to}
                             to={subsection.to}
+                            onClick={closeMenu}
                             className={({ isActive }) =>
                               `${isActive
                                 ? 'primary-bg text-white'

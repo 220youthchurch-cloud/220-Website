@@ -1,64 +1,79 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import SlideDown from '../common/SlideDown'
-
-import { getNextMajorEvent } from '../../data/events'
 import Close from '../common/Close'
+import { getDirectionsUrl, getEventSlug, getNextMajorEvent } from '../../data/events'
+import { formatWhen } from '../../data/format'
+
+const storageKey = (event) => `popup-dismissed-${event.id}`
+
+const getPopupEvent = () => {
+  const event = getNextMajorEvent()
+  if (!event) return null
+  try {
+    return sessionStorage.getItem(storageKey(event)) ? null : event
+  } catch {
+    return event
+  }
+}
 
 const EventPopup = () => {
-  const [nextEvent, setNextEvent] = useState(null)
+  const [event, setEvent] = useState(getPopupEvent)
 
-  useEffect(() => {
-    const event = getNextMajorEvent()
-    setNextEvent(event)
-  }, [])
-
-  if (!nextEvent) {
-    return null
+  const dismiss = () => {
+    try {
+      sessionStorage.setItem(storageKey(event), '1')
+    } catch {
+      // storage unavailable: it will show again next visit
+    }
+    setEvent(null)
   }
 
-  const mapsLink = `https://maps.google.com?q=${encodeURIComponent(nextEvent.location || '')}`
+  useEffect(() => {
+    if (!event) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') dismiss()
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  })
+
+  if (!event) return null
 
   return (
-    <SlideDown className='fixed top-35 left-1/2 z-40 w-11/12 max-w-xl -translate-x-1/2 rounded-2xl border border-slate-100 bg-white p-6 shadow-2xl md:p-8'>
-      <Close onClose={() => setNextEvent(null)} ariaLabel='Close event popup' />
-
-      <h2 className='header-font text-sm uppercase tracking-[0.12em] primary-text'>
-        Upcoming Event
-      </h2>
-
-      <h1 className='header-font mt-1 text-2xl leading-tight section-heading-text md:text-3xl'>
-        {nextEvent.title}
-      </h1>
-
-      <div className='mt-2 flex flex-wrap gap-x-3 text-sm text-slate-600'>
-        <span>{nextEvent.date}</span>
-        {nextEvent.time && <span>· {nextEvent.time}</span>}
-      </div>
-
+    <SlideDown className='fixed top-35 left-1/2 z-30 w-11/12 max-w-xl -translate-x-1/2'>
       <div
-        className='body-font mt-4 max-h-40 overflow-y-auto text-slate-700 leading-7 [&_h1]:header-font [&_h1]:mb-2 [&_h1]:text-lg [&_h1]:section-heading-text [&_p]:mb-3'
-        dangerouslySetInnerHTML={{ __html: nextEvent.description || '' }}
-      />
+        role='dialog'
+        aria-labelledby='popup-title'
+        className='max-h-[calc(100dvh-10rem)] overflow-y-auto rounded-2xl border border-slate-100 bg-white p-5 shadow-2xl md:p-8'
+      >
+        <Close onClose={dismiss} ariaLabel='Close event popup' />
 
-      {nextEvent.registrationLink && nextEvent.registrationLink !== '' && (
-        <div className='mt-4'>
-          <a
-            href={nextEvent.registrationLink}
-            target='_blank'
-            rel='noopener noreferrer'
-            className='btn-primary'
-          >
-            Register Now
-          </a>
+        <p className='header-font text-sm uppercase tracking-[0.12em] primary-text'>Upcoming Event</p>
+        <h2 id='popup-title' className='header-font mt-1 text-2xl leading-tight section-heading-text md:text-3xl'>
+          {event.title}
+        </h2>
+        <p className='mt-2 text-sm text-slate-600'>{formatWhen(event)}</p>
+        <p className='body-font mt-3 hidden leading-7 text-slate-700 sm:block'>{event.description}</p>
+
+        <div className='mt-4 flex flex-wrap gap-3'>
+          {event.registrationLink && (
+            <a href={event.registrationLink} target='_blank' rel='noopener noreferrer' className='btn-primary'>
+              Register Now
+            </a>
+          )}
+          <Link to={`/events/${getEventSlug(event)}`} className={event.registrationLink ? 'btn-secondary' : 'btn-primary'}>
+            View Details
+          </Link>
         </div>
-      )}
 
-      <div className='mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4'>
-        <p className='body-font text-sm text-slate-600'>{nextEvent.location}</p>
-        {nextEvent.location && (
-          <a href={mapsLink} target='_blank' rel='noreferrer' className='btn-secondary'>
-            Get Directions
-          </a>
+        {event.location && (
+          <p className='body-font mt-4 border-t border-slate-100 pt-4 text-sm text-slate-600'>
+            {event.location} ·{' '}
+            <a href={getDirectionsUrl(event)} target='_blank' rel='noreferrer' className='primary-text underline'>
+              Get Directions
+            </a>
+          </p>
         )}
       </div>
     </SlideDown>

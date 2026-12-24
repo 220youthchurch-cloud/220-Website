@@ -67,7 +67,10 @@ const EventsCalendar = ({ events = [], onEventClick }) => {
           }
           tileContent={({ date, view }) =>
             view === 'month' && hasEventsOnDate(date) ? (
-              <span className='events-calendar-dot' aria-hidden='true' />
+              <>
+                <span className='events-calendar-dot' aria-hidden='true' />
+                <span className='sr-only'>has events</span>
+              </>
             ) : null
           }
         />

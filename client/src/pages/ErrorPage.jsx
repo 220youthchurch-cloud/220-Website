@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Link, isRouteErrorResponse, useRouteError } from 'react-router-dom'
 
 import Navbar from '../components/navbar/Navbar'
@@ -18,12 +18,9 @@ const ErrorPage = () => {
       ? "The page you're looking for doesn't exist (or it was moved)."
       : 'An unexpected error occurred while loading this page.'
 
-  const devDetails =
-    isResponseError
-      ? `${error.status} ${error.statusText || ''}`.trim()
-      : error instanceof Error
-        ? error.message
-        : null
+  useEffect(() => {
+    document.title = `${title} | 220 For Life`
+  }, [title])
 
   return (
     <div className='bg-white min-h-screen selection:bg-[#97afbe]'>

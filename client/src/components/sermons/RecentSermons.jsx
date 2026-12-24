@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import FadeIn from '../common/FadeIn'
 import { loadYoutubeVideos } from '../../services/youtubeService'
+import { CHANNEL_URL } from '../../data/church'
 
 const formatDate = (isoDate) => {
   if (!isoDate) return 'Unknown date'
@@ -17,7 +18,6 @@ const RecentSermons = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const hasSermons = sermons.length > 0
-  const channelUrl = 'https://www.youtube.com/@220ForLife'
 
   useEffect(() => {
     async function fetchRecentSermons() {
@@ -55,12 +55,18 @@ const RecentSermons = () => {
       <div className='content-container'>
         <div className='mx-auto max-w-3xl text-center'>
           <h2 className='section-heading primary-text'>Recent sermons</h2>
-          <a href={channelUrl} target='_blank' rel='noreferrer' className='btn-secondary mt-6'>
+          <a href={CHANNEL_URL} target='_blank' rel='noreferrer' className='btn-secondary mt-6'>
             Sermon archive
           </a>
         </div>
 
         {loading && <p className='section-body text-center'>Loading sermons...</p>}
+
+        {!loading && (error || !hasSermons) && (
+          <p role='status' className='section-body text-center'>
+            Sermons can&apos;t be loaded right now. You can watch them on our YouTube channel.
+          </p>
+        )}
 
         {!loading && !error && hasSermons && (
           <div className='mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'>

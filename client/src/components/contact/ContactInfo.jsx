@@ -1,34 +1,30 @@
 import React from 'react'
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaClock } from 'react-icons/fa'
+import { FaMapMarkerAlt, FaEnvelope, FaClock } from 'react-icons/fa'
 
 import SocialMediaPlatforms from '../../components/common/SocialMediaPlatforms'
 
+
+import { CHURCH_ADDRESS, CONTACT_EMAIL, DIRECTIONS_URL, FRIDAY_PRAYER_TIME, SUNDAY_SERVICE_TIMES } from '../../data/church'
 
 const contactDetails = [
   {
     title: 'Address',
     icon: FaMapMarkerAlt,
-    lines: ['11110 Garland Rd', 'Dallas, TX 75218'],
-    href: 'https://maps.app.goo.gl/17oLXgmbpW4BTJgB9',
-    actionText: 'Get Directions ->',
+    lines: CHURCH_ADDRESS.split(/, (.*)/).filter(Boolean),
+    href: DIRECTIONS_URL,
+    actionText: 'Get Directions →',
     external: true,
-  },/*
-  {
-    title: 'Phone',
-    icon: FaPhoneAlt,
-    lines: ['(000) 000-000'],
-    href: 'tel:+17029798235',
-  },*/
+  },
   {
     title: 'Email',
     icon: FaEnvelope,
-    lines: ['220youthchurch@gmail.com'],
-    href: 'mailto:220youthchurch@gmail.com',
+    lines: [CONTACT_EMAIL],
+    href: `mailto:${CONTACT_EMAIL}`,
   },
   {
     title: 'Service Times',
     icon: FaClock,
-    lines: ['Sunday Worship: 10:00 AM', 'Friday Prayer: 7:00 PM'],
+    lines: [`Sunday Worship: ${SUNDAY_SERVICE_TIMES.join(' & ')}`, `Friday Prayer: ${FRIDAY_PRAYER_TIME}`],
   },
 ]
 
